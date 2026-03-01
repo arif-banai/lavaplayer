@@ -90,6 +90,7 @@ public class HttpClientTools {
         CookieStore cookieStore = new BasicCookieStore();
 
         return new ExtendedHttpClientBuilder()
+            .useSystemProperties()
             .setDefaultCookieStore(cookieStore)
             .setRetryHandler(NoResponseRetryHandler.RETRY_INSTANCE)
             .setDefaultRequestConfig(requestConfig);

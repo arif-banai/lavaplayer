@@ -2,6 +2,11 @@
 build/
 out/
 
+common/bin
+main/bin
+extensions/*/bin
+
+
 # Ignore Gradle GUI config
 gradle-app.setting
 
@@ -27,10 +32,19 @@ natives/mp3/mpg*
 natives/opus/opus*
 natives/samplerate/src
 natives/vorbis/*/
+natives-publish
 udpqueue-natives/dist
 version.txt
+
+testbot
 
 *.log
 *.json
 *.project
 *.html
+common/bin/
+extensions/format-xm/bin/
+extensions/youtube-rotator/bin/
+natives-publish/bin/
+main/bin/
+testbot/bin/
