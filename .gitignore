@@ -42,3 +42,9 @@ testbot
 *.json
 *.project
 *.html
+common/bin/
+extensions/format-xm/bin/
+extensions/youtube-rotator/bin/
+natives-publish/bin/
+main/bin/
+testbot/bin/
