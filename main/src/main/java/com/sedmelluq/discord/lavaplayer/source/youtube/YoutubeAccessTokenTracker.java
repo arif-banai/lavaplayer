@@ -237,8 +237,7 @@ public class YoutubeAccessTokenTracker {
             try (CloseableHttpResponse response = httpInterface.execute(visitorIdPost)) {
                 HttpClientTools.assertSuccessWithContent(response, "youtube visitor id");
 
-                String responseText = EntityUtils.toString(response.getEntity());
-                JsonBrowser json = JsonBrowser.parse(responseText);
+                JsonBrowser json = JsonBrowser.parse(response.getEntity().getContent());
 
                 return json.get("responseContext").get("visitorData").text();
             }
@@ -308,7 +307,7 @@ public class YoutubeAccessTokenTracker {
             try (CloseableHttpResponse response = httpInterface.execute(post)) {
                 HttpClientTools.assertSuccessWithContent(response, "access token android response");
 
-                Map<String, String> map = convertToMapLayout(EntityUtils.toString(response.getEntity()));
+                Map<String, String> map = convertToMapLayout(EntityUtils.toString(response.getEntity(), UTF_8));
                 accessTokenRefreshInterval = TimeUnit.SECONDS.toMillis(Long.parseLong(map.get("ExpiresInDurationSec")));
                 return map.get("Auth");
             }
@@ -358,7 +357,7 @@ public class YoutubeAccessTokenTracker {
                 try (CloseableHttpResponse exchangeResponse = httpInterface.execute(post)) {
                     HttpClientTools.assertSuccessWithContent(exchangeResponse, "exchange oauth2 token response");
 
-                    Map<String, String> map = convertToMapLayout(EntityUtils.toString(exchangeResponse.getEntity()));
+                    Map<String, String> map = convertToMapLayout(EntityUtils.toString(exchangeResponse.getEntity(), UTF_8));
                     return map.get("Token");
                 }
             }
@@ -376,7 +375,7 @@ public class YoutubeAccessTokenTracker {
         try (CloseableHttpResponse response = httpInterface.execute(get)) {
             HttpClientTools.assertSuccessWithContent(response, "youtube tv page response");
 
-            String responseText = EntityUtils.toString(response.getEntity());
+            String responseText = EntityUtils.toString(response.getEntity(), UTF_8);
             Matcher authScript = authScriptPattern.matcher(responseText);
 
             if (!authScript.find()) {
@@ -391,7 +390,7 @@ public class YoutubeAccessTokenTracker {
         try (CloseableHttpResponse response = httpInterface.execute(new HttpGet(YOUTUBE_ORIGIN + scriptUrl))) {
             HttpClientTools.assertSuccessWithContent(response, "tv script response");
 
-            String responseText = EntityUtils.toString(response.getEntity());
+            String responseText = EntityUtils.toString(response.getEntity(), UTF_8);
             Matcher identity = identityPattern.matcher(responseText);
 
             if (!identity.find()) {
